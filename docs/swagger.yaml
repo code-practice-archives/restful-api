@@ -1,0 +1,1266 @@
+basePath: /api/v1
+definitions:
+  handler.StubResponse:
+    properties:
+      handler:
+        example: ListBooks
+        type: string
+      message:
+        example: 'TODO: implement ListBooks'
+        type: string
+      method:
+        example: GET
+        type: string
+      ok:
+        example: true
+        type: boolean
+      path:
+        example: /api/v1/books
+        type: string
+    type: object
+host: localhost:8080
+info:
+  contact: {}
+  description: 在线书店 REST API 练习骨架（占位实现，可在 Swagger UI 中浏览与调试）。
+  title: Bookstore API
+  version: "1.0"
+paths:
+  /auth/login:
+    post:
+      consumes:
+      - application/json
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.StubResponse'
+      summary: 用户登录
+      tags:
+      - auth
+  /auth/logout:
+    post:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.StubResponse'
+      summary: 用户登出
+      tags:
+      - auth
+  /auth/password/forgot:
+    post:
+      consumes:
+      - application/json
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.StubResponse'
+      summary: 忘记密码
+      tags:
+      - auth
+  /auth/password/reset:
+    post:
+      consumes:
+      - application/json
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.StubResponse'
+      summary: 重置密码
+      tags:
+      - auth
+  /auth/refresh:
+    post:
+      consumes:
+      - application/json
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.StubResponse'
+      summary: 刷新访问令牌
+      tags:
+      - auth
+  /auth/register:
+    post:
+      consumes:
+      - application/json
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.StubResponse'
+      summary: 用户注册
+      tags:
+      - auth
+  /authors:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.StubResponse'
+      summary: 作者列表
+      tags:
+      - authors
+    post:
+      consumes:
+      - application/json
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.StubResponse'
+      summary: 创建作者
+      tags:
+      - authors
+  /authors/{id}:
+    delete:
+      parameters:
+      - description: 作者 ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.StubResponse'
+      summary: 删除作者
+      tags:
+      - authors
+    get:
+      parameters:
+      - description: 作者 ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.StubResponse'
+      summary: 作者详情
+      tags:
+      - authors
+    put:
+      consumes:
+      - application/json
+      parameters:
+      - description: 作者 ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.StubResponse'
+      summary: 更新作者
+      tags:
+      - authors
+  /authors/{id}/books:
+    get:
+      parameters:
+      - description: 作者 ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.StubResponse'
+      summary: 某作者的图书列表
+      tags:
+      - authors
+  /authors/{id}/merge:
+    post:
+      consumes:
+      - application/json
+      description: 将当前作者合并进目标作者，并迁移其图书关联
+      parameters:
+      - description: 被合并的作者 ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.StubResponse'
+      summary: 合并重复作者
+      tags:
+      - authors
+  /authors/{id}/stats:
+    get:
+      parameters:
+      - description: 作者 ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.StubResponse'
+      summary: 作者销售/评分聚合统计
+      tags:
+      - authors
+  /books:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.StubResponse'
+      summary: 图书列表
+      tags:
+      - books
+    post:
+      consumes:
+      - application/json
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.StubResponse'
+      summary: 创建图书
+      tags:
+      - books
+  /books/{id}:
+    delete:
+      parameters:
+      - description: 图书 ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.StubResponse'
+      summary: 删除图书
+      tags:
+      - books
+    get:
+      parameters:
+      - description: 图书 ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.StubResponse'
+      summary: 图书详情
+      tags:
+      - books
+    head:
+      parameters:
+      - description: 图书 ID
+        in: path
+        name: id
+        required: true
+        type: string
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.StubResponse'
+      summary: 探测图书是否存在（HEAD）
+      tags:
+      - books
+    patch:
+      consumes:
+      - application/json
+      parameters:
+      - description: 图书 ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.StubResponse'
+      summary: 部分更新图书
+      tags:
+      - books
+    put:
+      consumes:
+      - application/json
+      parameters:
+      - description: 图书 ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.StubResponse'
+      summary: 全量更新图书
+      tags:
+      - books
+  /books/{id}/clone:
+    post:
+      parameters:
+      - description: 图书 ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.StubResponse'
+      summary: 克隆图书副本
+      tags:
+      - books
+  /books/{id}/cover:
+    put:
+      consumes:
+      - multipart/form-data
+      parameters:
+      - description: 图书 ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.StubResponse'
+      summary: 替换图书封面
+      tags:
+      - books
+  /books/{id}/favorite:
+    delete:
+      parameters:
+      - description: 图书 ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.StubResponse'
+      summary: 取消收藏
+      tags:
+      - books
+    post:
+      parameters:
+      - description: 图书 ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.StubResponse'
+      summary: 收藏图书
+      tags:
+      - books
+  /books/{id}/publish:
+    post:
+      parameters:
+      - description: 图书 ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.StubResponse'
+      summary: 上架图书（状态流转）
+      tags:
+      - books
+  /books/{id}/reviews:
+    get:
+      parameters:
+      - description: 图书 ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.StubResponse'
+      summary: 图书评论列表
+      tags:
+      - books
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: 图书 ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.StubResponse'
+      summary: 创建图书评论
+      tags:
+      - books
+  /books/{id}/reviews/{reviewId}/helpful:
+    post:
+      parameters:
+      - description: 图书 ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: 评论 ID
+        in: path
+        name: reviewId
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.StubResponse'
+      summary: 标记评论有用
+      tags:
+      - books
+  /books/{id}/similar:
+    get:
+      parameters:
+      - description: 图书 ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.StubResponse'
+      summary: 相似图书推荐
+      tags:
+      - books
+  /books/{id}/stock:
+    patch:
+      consumes:
+      - application/json
+      description: 'body 通常是 { "delta": +5 } 或 { "delta": -2 }，不是全量替换库存字段'
+      parameters:
+      - description: 图书 ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.StubResponse'
+      summary: 调整库存（增减量）
+      tags:
+      - books
+  /books/{id}/unpublish:
+    post:
+      parameters:
+      - description: 图书 ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.StubResponse'
+      summary: 下架图书（状态流转）
+      tags:
+      - books
+  /books/batch:
+    delete:
+      consumes:
+      - application/json
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.StubResponse'
+      summary: 批量删除图书
+      tags:
+      - books
+    post:
+      consumes:
+      - application/json
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.StubResponse'
+      summary: 批量创建图书
+      tags:
+      - books
+  /books/bulk-price:
+    post:
+      consumes:
+      - application/json
+      description: 按规则批量调整价格，例如全场 9 折
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.StubResponse'
+      summary: 批量改价
+      tags:
+      - books
+  /books/export:
+    get:
+      parameters:
+      - description: 导出格式：csv|json
+        in: query
+        name: format
+        type: string
+      produces:
+      - application/octet-stream
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.StubResponse'
+      summary: 导出图书（CSV/JSON 文件流）
+      tags:
+      - books
+  /books/import:
+    post:
+      consumes:
+      - multipart/form-data
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.StubResponse'
+      summary: 批量导入图书
+      tags:
+      - books
+  /books/recommendations:
+    get:
+      parameters:
+      - description: 返回条数
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.StubResponse'
+      summary: 个性化图书推荐
+      tags:
+      - books
+  /books/search:
+    get:
+      description: 多条件筛选、排序、分页；语义上不同于普通 List
+      parameters:
+      - description: 关键词
+        in: query
+        name: q
+        type: string
+      - description: 作者 ID
+        in: query
+        name: author_id
+        type: string
+      - description: 最低价
+        in: query
+        name: min_price
+        type: number
+      - description: 最高价
+        in: query
+        name: max_price
+        type: number
+      - description: 排序：price|-price|sales|newest
+        in: query
+        name: sort
+        type: string
+      - description: 页码
+        in: query
+        name: page
+        type: integer
+      - description: 每页数量
+        in: query
+        name: page_size
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.StubResponse'
+      summary: 图书复杂搜索
+      tags:
+      - books
+  /cart:
+    delete:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.StubResponse'
+      summary: 清空购物车
+      tags:
+      - cart
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.StubResponse'
+      summary: 获取当前购物车
+      tags:
+      - cart
+  /cart/checkout:
+    post:
+      consumes:
+      - application/json
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.StubResponse'
+      summary: 结算购物车并生成订单
+      tags:
+      - cart
+  /cart/items:
+    post:
+      consumes:
+      - application/json
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.StubResponse'
+      summary: 加入购物车
+      tags:
+      - cart
+  /cart/items/{bookId}:
+    delete:
+      parameters:
+      - description: 图书 ID
+        in: path
+        name: bookId
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.StubResponse'
+      summary: 移除购物车条目
+      tags:
+      - cart
+    patch:
+      consumes:
+      - application/json
+      parameters:
+      - description: 图书 ID
+        in: path
+        name: bookId
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.StubResponse'
+      summary: 更新购物车条目数量
+      tags:
+      - cart
+  /categories:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.StubResponse'
+      summary: 分类列表
+      tags:
+      - categories
+    post:
+      consumes:
+      - application/json
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.StubResponse'
+      summary: 创建分类
+      tags:
+      - categories
+  /categories/{id}:
+    delete:
+      parameters:
+      - description: 分类 ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.StubResponse'
+      summary: 删除分类
+      tags:
+      - categories
+    get:
+      parameters:
+      - description: 分类 ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.StubResponse'
+      summary: 分类详情
+      tags:
+      - categories
+    put:
+      consumes:
+      - application/json
+      parameters:
+      - description: 分类 ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.StubResponse'
+      summary: 更新分类
+      tags:
+      - categories
+  /categories/{id}/books:
+    get:
+      parameters:
+      - description: 分类 ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.StubResponse'
+      summary: 某分类下的图书列表
+      tags:
+      - categories
+    put:
+      consumes:
+      - application/json
+      parameters:
+      - description: 分类 ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.StubResponse'
+      summary: 全量替换某分类下的图书集合
+      tags:
+      - categories
+  /categories/{id}/books/{bookId}:
+    delete:
+      parameters:
+      - description: 分类 ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: 图书 ID
+        in: path
+        name: bookId
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.StubResponse'
+      summary: 将图书移出分类
+      tags:
+      - categories
+    post:
+      parameters:
+      - description: 分类 ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: 图书 ID
+        in: path
+        name: bookId
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.StubResponse'
+      summary: 将图书加入分类
+      tags:
+      - categories
+  /categories/reorder:
+    put:
+      consumes:
+      - application/json
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.StubResponse'
+      summary: 重排分类顺序
+      tags:
+      - categories
+  /me/favorites:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.StubResponse'
+      summary: 我的收藏列表
+      tags:
+      - me
+  /me/orders:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.StubResponse'
+      summary: 我的订单列表
+      tags:
+      - me
+  /me/profile:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.StubResponse'
+      summary: 获取当前用户资料
+      tags:
+      - me
+    patch:
+      consumes:
+      - application/json
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.StubResponse'
+      summary: 更新当前用户资料
+      tags:
+      - me
+  /me/reading-history:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.StubResponse'
+      summary: 我的阅读历史
+      tags:
+      - me
+  /orders:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.StubResponse'
+      summary: 订单列表
+      tags:
+      - orders
+    post:
+      consumes:
+      - application/json
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.StubResponse'
+      summary: 创建订单
+      tags:
+      - orders
+  /orders/{id}:
+    get:
+      parameters:
+      - description: 订单 ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.StubResponse'
+      summary: 订单详情
+      tags:
+      - orders
+  /orders/{id}/cancel:
+    patch:
+      parameters:
+      - description: 订单 ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.StubResponse'
+      summary: 取消订单
+      tags:
+      - orders
+  /orders/{id}/items:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: 订单 ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.StubResponse'
+      summary: 订单加商品（改单）
+      tags:
+      - orders
+  /orders/{id}/items/{itemId}:
+    delete:
+      parameters:
+      - description: 订单 ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: 订单行 ID
+        in: path
+        name: itemId
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.StubResponse'
+      summary: 删除订单行
+      tags:
+      - orders
+    patch:
+      consumes:
+      - application/json
+      parameters:
+      - description: 订单 ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: 订单行 ID
+        in: path
+        name: itemId
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.StubResponse'
+      summary: 修改订单行数量
+      tags:
+      - orders
+  /orders/{id}/pay:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: 订单 ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.StubResponse'
+      summary: 支付订单
+      tags:
+      - orders
+  /orders/{id}/refund:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: 订单 ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.StubResponse'
+      summary: 订单退款
+      tags:
+      - orders
+  /orders/{id}/ship:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: 订单 ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.StubResponse'
+      summary: 订单发货
+      tags:
+      - orders
+  /orders/{id}/timeline:
+    get:
+      parameters:
+      - description: 订单 ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.StubResponse'
+      summary: 订单事件时间线
+      tags:
+      - orders
+  /search:
+    get:
+      description: 同时搜书名、作者、分类等，不是某一资源的标准列表接口
+      parameters:
+      - description: 关键词
+        in: query
+        name: q
+        required: true
+        type: string
+      - description: 限定类型：book|author|category
+        in: query
+        name: type
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.StubResponse'
+      summary: 全局搜索（跨资源）
+      tags:
+      - search
+  /stats/overview:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.StubResponse'
+      summary: 运营看板聚合数据
+      tags:
+      - stats
+schemes:
+- http
+swagger: "2.0"
